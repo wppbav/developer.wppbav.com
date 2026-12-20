@@ -2,11 +2,389 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://developer.wppbav.com/blog</id>
     <title>BAV@WPP Developer Docs Blog</title>
-    <updated>2025-11-04T00:00:00.000Z</updated>
+    <updated>2026-10-23T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://developer.wppbav.com/blog"/>
     <subtitle>BAV@WPP Developer Docs Blog</subtitle>
     <icon>https://developer.wppbav.com/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[Applications can now call the API as themselves]]></title>
+        <id>https://developer.wppbav.com/blog/application-access</id>
+        <link href="https://developer.wppbav.com/blog/application-access"/>
+        <updated>2026-10-23T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Applications can now call the API as themselves, using their own API keys or OAuth client credentials. Trusted]]></summary>
+        <content type="html"><![CDATA[<p>Applications can now call the API as themselves, using their own API keys or OAuth client credentials. Trusted
+applications can also act on behalf of users. This replaces service accounts.</p>
+<ul>
+<li><strong>Application API keys</strong> are managed on the application's page by its owners, admins and developers. The scopes on
+offer follow the application's own permissions.</li>
+<li><strong>Client credentials</strong> tokens now work for calling the API as the application.</li>
+<li><strong>Acting on behalf of users</strong> uses the <code>X-Act-As-User</code> header. It needs a trusted application approved by an
+administrator, and a token with the <code>act-as-user</code> scope.</li>
+<li><strong>IP allow-lists</strong> let an application limit the addresses it may call the API from.</li>
+</ul>
+<p>Existing service accounts have been moved over to applications, and their tokens keep working with the same access.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/authentication">Authentication</a> and
+<a href="https://developer.wppbav.com/docs/2.x/ai/mcp/access-authorization">MCP Access &amp; Authorization</a> for details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[New names for study methodologies]]></title>
+        <id>https://developer.wppbav.com/blog/study-methodologies</id>
+        <link href="https://developer.wppbav.com/blog/study-methodologies"/>
+        <updated>2026-10-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Study methodologies have new names and descriptions: BAV 1, BAV 1 (Known Brands), Triads V1 and V2, and the BAV 3]]></summary>
+        <content type="html"><![CDATA[<p>Study methodologies have new names and descriptions: BAV 1, BAV 1 (Known Brands), Triads V1 and V2, and the BAV 3
+variants.</p>
+<p>The studies endpoint now supports <code>include=methodology</code> to return each study's methodology with its name and
+description, and the <code>get-markets</code> MCP tool names the methodology of each study. The underlying keys are unchanged, so
+existing integrations keep working.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/studies">Studies</a> for the full list of methodologies.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Find which studies ask a measure or question]]></title>
+        <id>https://developer.wppbav.com/blog/measures-and-questions</id>
+        <link href="https://developer.wppbav.com/blog/measures-and-questions"/>
+        <updated>2026-10-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[New endpoints make it easier to find out what a study measures, and where a measure or question was asked, before you]]></summary>
+        <content type="html"><![CDATA[<p>New endpoints make it easier to find out what a study measures, and where a measure or question was asked, before you
+query for data.</p>
+<ul>
+<li><code>/bav-questions</code> lists the BAV audience questions, alongside the existing <code>/bav-question-groups</code>.</li>
+<li><code>/brand-measures/{id}/studies</code> and <code>/bav-questions/{id}/studies</code> list the studies a measure or question was asked
+in.</li>
+<li><code>/studies/{id}/brand-measures</code>, <code>/studies/{id}/brand-metrics</code>, <code>/studies/{id}/audience-questions</code> and
+<code>/studies/{id}/bav-questions</code> list what a study asked.</li>
+</ul>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/measures">Measures &amp; Questions</a> for the full documentation.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Changes to the stock prices endpoint]]></title>
+        <id>https://developer.wppbav.com/blog/stock-prices</id>
+        <link href="https://developer.wppbav.com/blog/stock-prices"/>
+        <updated>2026-10-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Stock prices are now read directly from our market data provider, rather than from a copy stored in BAV. This gives]]></summary>
+        <content type="html"><![CDATA[<p>Stock prices are now read directly from our market data provider, rather than from a copy stored in BAV. This gives
+you a more complete and up-to-date price history, but it does change how the endpoint works.</p>
+<p><strong>This is a breaking change.</strong> <code>GET /api/v2/stock-prices</code> now:</p>
+<ul>
+<li>requires <code>companies[]</code> or <code>tickers[]</code>, with at most 25 in total;</li>
+<li>accepts <code>from</code>, <code>to</code> and <code>interval</code> (<code>daily</code>, <code>weekly</code> or <code>monthly</code>);</li>
+<li>returns rows ordered oldest first, with <code>ticker</code>, <code>date</code>, <code>company_id</code>, <code>currency</code>, <code>open</code>, <code>high</code>, <code>low</code>, <code>close</code>,
+<code>adjusted_close</code> and <code>volume</code>;</li>
+<li>is no longer paginated, and no longer supports <code>include</code>, <code>updated_since</code> or fetching a single price by ID.</li>
+</ul>
+<p>There is also a new <code>GET /api/v2/companies/{id}/stock-prices</code> endpoint for a single company.</p>
+<p>The Financial Data MCP server has a new <code>get-stock-prices</code> tool with the same data.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/company-data/stock-prices">Stock Prices</a> for the full documentation.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Brand tags and brand hierarchy]]></title>
+        <id>https://developer.wppbav.com/blog/brand-tags-and-hierarchy</id>
+        <link href="https://developer.wppbav.com/blog/brand-tags-and-hierarchy"/>
+        <updated>2026-09-28T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The brands endpoint can now tell you more about what a brand is, and how it relates to other brands and companies.]]></summary>
+        <content type="html"><![CDATA[<p>The brands endpoint can now tell you more about what a brand is, and how it relates to other brands and companies.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="brand-tags">Brand tags<a href="https://developer.wppbav.com/blog/brand-tags-and-hierarchy#brand-tags" class="hash-link" aria-label="Direct link to Brand tags" title="Direct link to Brand tags">​</a></h2>
+<p>Brand tags describe what a brand is, rather than how it performs. The new <a href="https://developer.wppbav.com/docs/2.x/brands/brand-tags">Brand Tags</a>
+endpoint lists every tag, and you can filter brands with <code>filter[tags]</code> and include their tags with <code>include=tags</code>.
+Tags can be named by their ID or their key.</p>
+<p>In MCP, the <code>get-brands</code> tool has a new <code>tags</code> filter, and the new <code>list-brand-tags</code> tool lists the tags available.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="brand-hierarchy-and-companies">Brand hierarchy and companies<a href="https://developer.wppbav.com/blog/brand-tags-and-hierarchy#brand-hierarchy-and-companies" class="hash-link" aria-label="Direct link to Brand hierarchy and companies" title="Direct link to Brand hierarchy and companies">​</a></h2>
+<p>You can now filter brands by the company that owns them with <code>filter[companies]</code>. Each brand also includes its
+<code>parent_brand_id</code>, and you can include its <code>parent</code> and <code>children</code> brands.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/brands">Brands</a> for the full documentation.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Euromonitor market share in the API and MCP]]></title>
+        <id>https://developer.wppbav.com/blog/market-share</id>
+        <link href="https://developer.wppbav.com/blog/market-share"/>
+        <updated>2026-09-12T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Market share data from Euromonitor is now available in both the API and through a new MCP server, alongside BAV]]></summary>
+        <content type="html"><![CDATA[<p>Market share data from Euromonitor is now available in both the API and through a new MCP server, alongside BAV
+brand equity data.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-the-api">In the API<a href="https://developer.wppbav.com/blog/market-share#in-the-api" class="hash-link" aria-label="Direct link to In the API" title="Direct link to In the API">​</a></h2>
+<p>New endpoints give you Euromonitor's catalogs of brands, companies, categories, data types, geographies and industries,
+and the brand and company share data itself. They need the <code>bav:market-share-data</code> scope, and access to Euromonitor
+data on your account.</p>
+<p>A few things to keep in mind:</p>
+<ul>
+<li>Euromonitor has its own IDs for everything. Fields that link to BAV are prefixed with <code>bav_</code>.</li>
+<li>A <code>null</code> value means the figure wasn't supplied, never zero.</li>
+<li>Share queries must be narrowed by at least one brand, company, category, geography or industry.</li>
+</ul>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/market-share">Market Share</a> for the full documentation.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-mcp">In MCP<a href="https://developer.wppbav.com/blog/market-share#in-mcp" class="hash-link" aria-label="Direct link to In MCP" title="Direct link to In MCP">​</a></h2>
+<p>The new Market Share MCP server at <code>/v1/market-share</code> gives agents the same data. See the
+<a href="https://developer.wppbav.com/docs/2.x/ai/mcp/market-share">Market Share Server</a> documentation for details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Health check without a token, and Agency Change Predictor updates]]></title>
+        <id>https://developer.wppbav.com/blog/health-check-and-acp-updates</id>
+        <link href="https://developer.wppbav.com/blog/health-check-and-acp-updates"/>
+        <updated>2026-09-08T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A couple of smaller improvements to the API.]]></summary>
+        <content type="html"><![CDATA[<p>A couple of smaller improvements to the API.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="health-check-without-a-token">Health check without a token<a href="https://developer.wppbav.com/blog/health-check-and-acp-updates#health-check-without-a-token" class="hash-link" aria-label="Direct link to Health check without a token" title="Direct link to Health check without a token">​</a></h2>
+<p>The <a href="https://developer.wppbav.com/docs/2.x/health-check">health check</a> endpoint at <code>/api/v2/health</code> no longer needs an API token. That means you
+can tell the difference between the API being down and your token having expired, and uptime monitors no longer need
+credentials.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="agency-change-predictor">Agency Change Predictor<a href="https://developer.wppbav.com/blog/health-check-and-acp-updates#agency-change-predictor" class="hash-link" aria-label="Direct link to Agency Change Predictor" title="Direct link to Agency Change Predictor">​</a></h2>
+<p>The <a href="https://developer.wppbav.com/docs/2.x/brand-data/agency-change-predictor">Agency Change Predictor</a> now works like the other brandscape
+model endpoints. It accepts arrays of IDs or names, honours study types and years, returns the standard <code>meta</code> and
+<code>data</code> envelope, and includes each brand's classification. The comma-separated format still works, so existing
+integrations keep running.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Explicit study types across the API and MCP]]></title>
+        <id>https://developer.wppbav.com/blog/explicit-study-types</id>
+        <link href="https://developer.wppbav.com/blog/explicit-study-types"/>
+        <updated>2026-08-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[BAV data comes from different types of studies: our standard studies, SnapBAV, AO+BAV Fused and custom studies. They]]></summary>
+        <content type="html"><![CDATA[<p>BAV data comes from different types of studies: our standard studies, SnapBAV, AO+BAV Fused and custom studies. They
+aren't interchangeable, so you now always choose which type of study your data comes from.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-the-api">In the API<a href="https://developer.wppbav.com/blog/explicit-study-types#in-the-api" class="hash-link" aria-label="Direct link to In the API" title="Direct link to In the API">​</a></h2>
+<p>The brandscape endpoints accept a new <code>filter[study_types]</code> parameter, with the values <code>syndicated</code>, <code>snap</code>, <code>fused</code>
+and <code>custom</code>. It defaults to <code>syndicated</code>. If a market is only covered by another study type, you get no rows and a
+<code>meta.available_alternatives</code> block that tells you what exists and how to ask for it. Each row now also includes its
+study type.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="in-mcp">In MCP<a href="https://developer.wppbav.com/blog/explicit-study-types#in-mcp" class="hash-link" aria-label="Direct link to In MCP" title="Direct link to In MCP">​</a></h2>
+<p>The brandscape tools now work from studies. If an agent asks for a country and year, it gets a list of matching studies
+with their type, caveats and a recommendation, and is asked to pick one. Models handle this well, but it is a change in
+behaviour worth knowing about. The <code>get-markets</code> tool now returns each study's ID as <code>study_id</code>.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="other-changes">Other changes<a href="https://developer.wppbav.com/blog/explicit-study-types#other-changes" class="hash-link" aria-label="Direct link to Other changes" title="Direct link to Other changes">​</a></h2>
+<ul>
+<li>The "BAV (Syndicated)" study type is now called <strong>BAV (Standard)</strong>. The <code>syndicated</code> value in the API and MCP stays
+the same.</li>
+<li>Audiences now include population projections. <code>GET /api/v2/audiences/{id}/studies</code> returns a <code>population</code> per study,
+and the new <code>get-audience-studies</code> MCP tool does the same.</li>
+<li>The audience tools on the BAV MCP server are now available to all users.</li>
+</ul>
+<p>Read more in <a href="https://developer.wppbav.com/docs/2.x/brand-data/brandscape-data">Brandscape Data</a> and
+<a href="https://developer.wppbav.com/docs/2.x/ai/mcp/concepts">Concepts for Agents</a>.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[AURA AI brand research in MCP]]></title>
+        <id>https://developer.wppbav.com/blog/aura-in-mcp</id>
+        <link href="https://developer.wppbav.com/blog/aura-in-mcp"/>
+        <updated>2026-08-10T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[AURA, our AI brand research, is now available on the BAV MCP server. AURA studies measure how AI models perceive brands,]]></summary>
+        <content type="html"><![CDATA[<p>AURA, our AI brand research, is now available on the BAV MCP server. AURA studies measure how AI models perceive brands,
+using the same models as our consumer research.</p>
+<p>Seven new tools give agents access to AURA data:</p>
+<ul>
+<li><code>get-aura-studies</code> and <code>get-aura-audiences</code> to find the available studies and audiences.</li>
+<li><code>get-aura-pillar-data</code>, <code>get-aura-powergrid-data</code>, <code>get-aura-personality-data</code> and <code>get-aura-imagery-data</code> for the
+core brand models.</li>
+<li><code>get-aura-drift-data</code> to compare how AI sees a brand against how consumers see it.</li>
+</ul>
+<p>The tools are available to users with access to AURA. See the
+<a href="https://developer.wppbav.com/docs/2.x/ai/mcp/bav#aura-tools">BAV MCP Server</a> documentation for details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Choose between ranks and percentages in MCP]]></title>
+        <id>https://developer.wppbav.com/blog/rank-or-percentage-in-mcp</id>
+        <link href="https://developer.wppbav.com/blog/rank-or-percentage-in-mcp"/>
+        <updated>2026-07-31T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The imagery, personality, preferences, recommendation and usage tools on the BAV MCP server now take an optional]]></summary>
+        <content type="html"><![CDATA[<p>The imagery, personality, preferences, recommendation and usage tools on the BAV MCP server now take an optional
+<code>score_type</code> parameter. Set it to <code>rank</code> or <code>percentage</code> to choose how the data is returned.</p>
+<p>If you leave it out, each tool keeps its existing default, so nothing changes for current agents. Imagery and
+personality default to percentile ranks, while preferences, recommendation and usage default to percentages.</p>
+<p>Not sure which to use? Our new <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/concepts">Concepts for Agents</a> page explains the difference.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Focused data and sharing collections in MCP]]></title>
+        <id>https://developer.wppbav.com/blog/mcp-metrics-and-sharing</id>
+        <link href="https://developer.wppbav.com/blog/mcp-metrics-and-sharing"/>
+        <updated>2026-06-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[We've made several improvements to the BAV MCP server to help agents get exactly the data they need, and share their]]></summary>
+        <content type="html"><![CDATA[<p>We've made several improvements to the BAV MCP server to help agents get exactly the data they need, and share their
+work.</p>
+<ul>
+<li><strong>Metric subsets</strong>: The imagery, personality, PowerGrid, preferences, usage, recommendation, influence and pillar
+tools accept a new <code>metrics</code> parameter. Agents can ask for just the metrics they need, which keeps responses smaller
+and more focused.</li>
+<li><strong>Clearer metric keys</strong>: Metric keys now say what type of data they hold, so models are less likely to mix up ranks
+and percentages.</li>
+<li><strong>Sharing collections</strong>: The new <code>share-collection</code> tool shares a brand collection with up to 10 people by email, with
+view or edit access.</li>
+<li><strong>Creative Premium</strong>: The new <code>get-creative-premium-data</code> tool is available to users with access to Creative Premium.</li>
+</ul>
+<p>See the <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/bav">BAV MCP Server</a> documentation for details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Agency Change Predictor in the API]]></title>
+        <id>https://developer.wppbav.com/blog/agency-change-predictor-api</id>
+        <link href="https://developer.wppbav.com/blog/agency-change-predictor-api"/>
+        <updated>2026-05-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The Agency Change Predictor is now available in the API. It runs ten weighted checks]]></summary>
+        <content type="html"><![CDATA[<p>The Agency Change Predictor is now available in the API. It runs ten weighted checks
+on a brand's equity, compared with its category, to assess how likely the brand is to change agency.</p>
+<p>Send a request to <code>/api/v2/tools/agency-change-predictor</code> with the brands and studies (or countries and years) you're
+interested in, and you'll get a prediction for each brand.</p>
+<p>Since launch, the endpoint has been brought in line with the other data model endpoints. It accepts arrays of IDs
+or names, supports study types, and returns the standard <code>meta</code> and <code>data</code> response.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/brand-data/agency-change-predictor">Agency Change Predictor</a> for the full documentation.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Brandscape data is now generated on request]]></title>
+        <id>https://developer.wppbav.com/blog/brandscape-data-on-demand</id>
+        <link href="https://developer.wppbav.com/blog/brandscape-data-on-demand"/>
+        <updated>2026-05-11T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The Brandscape Data endpoint now makes sure the data you ask for exists. If]]></summary>
+        <content type="html"><![CDATA[<p>The <a href="https://developer.wppbav.com/docs/2.x/brand-data/brandscape-data">Brandscape Data</a> endpoint now makes sure the data you ask for exists. If
+a combination of study and audience hasn't been generated yet, requesting it starts the generation for you.</p>
+<p>While data is being generated the endpoint responds with <strong>202 Accepted</strong> instead of 200 OK, and includes a
+<code>meta.generation</code> block. Its <code>status</code> is <code>pending</code> when nothing is ready yet, or <code>partial</code> when some of the requested
+data is available and the rest is on its way. Retry the request after a short while to get the complete data. Once
+everything is available, you'll get a 200 OK as usual.</p>
+<p>We've also added a safeguard for very wide requests. If you don't filter by study, country or year, the endpoint
+now returns data for the latest available study rather than scanning all of BAV.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Correspondence maps and media performance in MCP]]></title>
+        <id>https://developer.wppbav.com/blog/correspondence-maps-and-media-performance</id>
+        <link href="https://developer.wppbav.com/blog/correspondence-maps-and-media-performance"/>
+        <updated>2026-04-13T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Two new capabilities have arrived on the BAV MCP server: correspondence maps and media performance benchmarks.]]></summary>
+        <content type="html"><![CDATA[<p>Two new capabilities have arrived on the BAV MCP server: correspondence maps and media performance benchmarks.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="correspondence-maps">Correspondence maps<a href="https://developer.wppbav.com/blog/correspondence-maps-and-media-performance#correspondence-maps" class="hash-link" aria-label="Direct link to Correspondence maps" title="Direct link to Correspondence maps">​</a></h2>
+<p>The new <code>get-correspondence-map-data</code> tool runs a correspondence analysis over imagery attributes and returns the
+coordinates of brands and attributes on a shared map. It's the same analysis that powers the Correspondence Map in the
+platform, and is great for finding whitespace, ownership of attributes and clusters of similar brands.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="media-performance">Media performance<a href="https://developer.wppbav.com/blog/correspondence-maps-and-media-performance#media-performance" class="hash-link" aria-label="Direct link to Media performance" title="Direct link to Media performance">​</a></h2>
+<p>For brands that use media performance benchmarking, a new set of tools gives agents access to campaign performance
+data and benchmarks, such as <code>get-campaign-performance-data</code> and <code>get-campaign-performance-benchmarks</code>. Access is
+granted per brand, so the tools only appear for users who have access to at least one brand.</p>
+<p>See the <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/bav">BAV MCP Server</a> documentation for details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Interactive charts and audience building in MCP]]></title>
+        <id>https://developer.wppbav.com/blog/mcp-apps-and-audiences</id>
+        <link href="https://developer.wppbav.com/blog/mcp-apps-and-audiences"/>
+        <updated>2026-03-15T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Agents connected to the BAV MCP server can now show interactive charts and build custom audiences, right in the]]></summary>
+        <content type="html"><![CDATA[<p>Agents connected to the BAV MCP server can now show interactive charts and build custom audiences, right in the
+conversation.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="interactive-charts-with-mcp-apps">Interactive charts with MCP Apps<a href="https://developer.wppbav.com/blog/mcp-apps-and-audiences#interactive-charts-with-mcp-apps" class="hash-link" aria-label="Direct link to Interactive charts with MCP Apps" title="Direct link to Interactive charts with MCP Apps">​</a></h2>
+<p>MCP Apps let a server return interactive interfaces alongside its data. In clients that support MCP Apps, the new
+display tools render BAV charts directly in the chat:</p>
+<ul>
+<li><code>display-powergrid-chart</code> for the PowerGrid</li>
+<li><code>display-pillar-chart</code> for the brand pillars</li>
+<li><code>display-imagery-chart</code> for imagery attributes</li>
+<li><code>display-brand-relationship-chart</code> for brand relationships</li>
+</ul>
+<p>Read more in <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/mcp-apps">MCP Apps</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="audience-building">Audience building<a href="https://developer.wppbav.com/blog/mcp-apps-and-audiences#audience-building" class="hash-link" aria-label="Direct link to Audience building" title="Direct link to Audience building">​</a></h2>
+<p>Agents can now create and manage custom audiences, add definitions and deploy them, using tools such as
+<code>create-audience</code>, <code>add-audience-definition</code> and <code>deploy-audience</code>. Once deployed, an audience can be used across the
+BAV data tools like any other.</p>
+<p>See the <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/bav#audience-tools">BAV MCP Server</a> documentation for the full list of audience tools.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Search results are now limited to 1,000 records]]></title>
+        <id>https://developer.wppbav.com/blog/search-result-limit</id>
+        <link href="https://developer.wppbav.com/blog/search-result-limit"/>
+        <updated>2026-02-27T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[To keep searches fast and reliable, a search now returns at most the 1,000 best-matching records. This applies to]]></summary>
+        <content type="html"><![CDATA[<p>To keep searches fast and reliable, a search now returns at most the 1,000 best-matching records. This applies to
+every API endpoint that supports the <code>search</code> parameter.</p>
+<p>Most searches return far fewer results than this, so you are unlikely to notice a difference. If you need to go through
+a very large set of records, combine filters rather than a broad search term, or leave out the search and paginate
+through the full list.</p>
+<p>See <a href="https://developer.wppbav.com/docs/2.x/customizing/searching">Searching</a> for more details.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Six new data tools on the BAV MCP server]]></title>
+        <id>https://developer.wppbav.com/blog/new-bav-mcp-data-tools</id>
+        <link href="https://developer.wppbav.com/blog/new-bav-mcp-data-tools"/>
+        <updated>2026-02-14T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[The BAV MCP server can now answer a much wider range of brand questions. We've added six new data tools, bringing]]></summary>
+        <content type="html"><![CDATA[<p>The BAV MCP server can now answer a much wider range of brand questions. We've added six new data tools, bringing
+more of the analyses you know from the platform to your agents.</p>
+<ul>
+<li><strong>Commitment Funnel</strong> (<code>get-commitment-funnel-data</code>) shows how consumers move from awareness to preference and
+loyalty.</li>
+<li><strong>Perception SWOT</strong> (<code>get-perception-swot-data</code>) highlights a brand's strengths, weaknesses, opportunities and
+threats.</li>
+<li><strong>Category Drivers</strong> (<code>get-category-drivers-data</code>) shows which attributes drive preference in a category.</li>
+<li><strong>Archetypes</strong> (<code>get-archetypes-data</code>) maps brands to their archetypes.</li>
+<li><strong>Partnership Exchange</strong> (<code>get-partnership-exchange-data</code>) finds brands with complementary imagery for partnerships.</li>
+<li><strong>Toplist</strong> (<code>get-toplist-data</code>) ranks the top brands in a market on a given metric.</li>
+</ul>
+<p>Agents can also create brand collections with the new <code>create-collection</code> tool, making it easy to save a set of
+brands for later analysis.</p>
+<p>See the <a href="https://developer.wppbav.com/docs/2.x/ai/mcp/bav">BAV MCP Server</a> documentation for the full list of tools and their parameters.</p>]]></content>
+        <author>
+            <name>Erik Bernskiold</name>
+            <uri>https://github.com/erikbernskiold</uri>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Introducing the next generation BAV MCP Server]]></title>
         <id>https://developer.wppbav.com/blog/mcp-server-v2</id>
@@ -48,7 +426,7 @@ offers a set of tools that agents can trigger to get the data they need to then 
 <p>Our new remote MCP server uses the latest MCP (Model Control Protocol) standard.</p>
 <p>We're excited to see how you and your agents use BAV data to power your workflows. If you have questions, feedback, or
 requests for new MCP tools, please let us know.</p>
-<p><a href="https://developer.wppbav.com/docs/2.x/ai/mcp-server">Read more about the MCP Server</a></p>]]></content>
+<p><a href="https://developer.wppbav.com/docs/2.x/ai/mcp/intro">Read more about the MCP Server</a></p>]]></content>
         <author>
             <name>Erik Bernskiold</name>
             <uri>https://github.com/erikbernskiold</uri>
@@ -70,242 +448,6 @@ endpoint is very lightweight its response time should be very low. When connecti
 short timeout (e.g. 1 second) to avoid long waits in case of an issue.</p>
 <div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"status"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"ok"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"timestamp"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"2023-10-01T12:00:00Z"</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></span></code></pre></div></div>
 <p>We thank Jakub at Choreograph for the suggestion to add this endpoint, and helping make BAV better.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Improved Searching]]></title>
-        <id>https://developer.wppbav.com/blog/improved-searching</id>
-        <link href="https://developer.wppbav.com/blog/improved-searching"/>
-        <updated>2024-10-03T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Previously you have been able to filter on any text fields returned by all endpoints. The problem with this type of]]></summary>
-        <content type="html"><![CDATA[<p>Previously you have been able to filter on any text fields returned by all endpoints. The problem with this type of
-filter is that it relies on common "like" searches which are not quite as good at interpreting various linguistic
-nuances as you would expect as a user.</p>
-<p>To combat this we are introducing support for using our underlying search engine index in select API resources.</p>
-<p>The search engine looks across multiple fields and interprets language better. It also prioritizes results, meaning that
-the more likely result ends up higher.</p>
-<p>Each endpoint documentation will show if it supports searching or not. Today the following endpoints have searching support:</p>
-<ul>
-<li>Audiences</li>
-<li>Audience Groups</li>
-<li>Brands</li>
-<li>Categories</li>
-<li>Countries</li>
-<li>Regions</li>
-<li>Sectors</li>
-<li>Studies</li>
-<li>Years</li>
-</ul>
-<p>Using searching is as simple as adding the <code>search</code> query parameter to your request. For example on the brands endpoint:</p>
-<div class="language-http codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-http codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">GET https://fount.wppbav.com/api/v2/brands?search=Apple</span><br></span></code></pre></div></div>
-<p>Take a look at the <a href="https://developer.wppbav.com/docs/2.x/customizing/searching" target="_blank" rel="noopener noreferrer">searching documentation</a> for more
-details.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New Archetypes Tools API Endpoint]]></title>
-        <id>https://developer.wppbav.com/blog/new-archetypes-endpoint</id>
-        <link href="https://developer.wppbav.com/blog/new-archetypes-endpoint"/>
-        <updated>2024-04-03T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[All of the BAV Archetype ranks and scores have been available directly through]]></summary>
-        <content type="html"><![CDATA[<p>All of the BAV Archetype ranks and scores have been available directly through
-the <a href="https://developer.wppbav.com/docs/2.x/brand-data/brandscape-data">Brandscape Data</a> endpoint. The new Archetypes Tools API endpoint offers a
-more convenient way of accessing the Archetypes data.</p>
-<p>It also adds support for getting the "Competitive Archetype" data, which is not available through the Brandscape Data
-endpoint. Archetypes are divided between the "Cultural Archetype" (against all brands in a study) and the "Competitive
-Archetype" (against a competitive set). The competitive set can be defined as either a collection or a category.</p>
-<p>All the querying details are available in the <a href="https://developer.wppbav.com/docs/2.x/brand-data/archetypes">Archetypes API</a>
-documentation in the Tools / TurboPitch section.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Introducing Webhooks]]></title>
-        <id>https://developer.wppbav.com/blog/introducing-webhooks</id>
-        <link href="https://developer.wppbav.com/blog/introducing-webhooks"/>
-        <updated>2024-02-05T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We are excited to improve the BAV API with support for webhooks on key platform events. Webhooks allow you to receive HTTP push notifications for data changes in BAV. This allows you to build richer integrations on top of BAV. You could, for example, use it to react in realtime to new data being available or make audiences seamlessly available in your own systems.]]></summary>
-        <content type="html"><![CDATA[<p>We are excited to improve the BAV API with support for webhooks on key platform events. Webhooks allow you to receive HTTP push notifications for data changes in BAV. This allows you to build richer integrations on top of BAV. You could, for example, use it to react in realtime to new data being available or make audiences seamlessly available in your own systems.</p>
-<p>Webhooks is also a crucial part of our new <a href="https://developer.wppbav.com/docs/2.x/audience-export" target="_blank" rel="noopener noreferrer">Audience Export</a>. They are also a core part of upcoming enhancements to allowing other applications to integrate tightly with BAV. Being able to share more data across systems means more convenience for end users and a greater improvement to daily workflows.</p>
-<p>Take a look at the <a href="https://developer.wppbav.com/docs/2.x/webhooks" target="_blank" rel="noopener noreferrer">comphrehensive webhooks documentation</a> with code examples and recommendations to how best to get started with and implement webhooks.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[BAV Python SDK reaches v1.0!]]></title>
-        <id>https://developer.wppbav.com/blog/python-sdk-1-0</id>
-        <link href="https://developer.wppbav.com/blog/python-sdk-1-0"/>
-        <updated>2024-01-19T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We are excited to announce the release of the v1.0 (stable) version of the BAV Python SDK!]]></summary>
-        <content type="html"><![CDATA[<p>🎉<!-- --> We are excited to announce the release of the <code>v1.0</code> (stable) version of the BAV Python SDK!</p>
-<p>The latest version of the SDK includes new supported endpoints, new features and many bug fixes.</p>
-<p>To update to the latest version of the BAV Python SDK, run the following command:</p>
-<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">pip install --upgrade wpp-bavapi</span><br></span></code></pre></div></div>
-<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Issues and feature requests</div><div class="admonitionContent_BuS1"><p>If you encounter any bugs while using the SDK, or if you have any suggestions/requests for new features, we encourage you to open a new issue on <a href="https://github.com/wppbav/bavapi-sdk-python/issues/new/choose" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></div>
-<p>Some highlights since our last announcement:</p>
-<ul>
-<li>🎉<!-- --> Full support for many more <a href="https://developer.wppbav.com/docs/2.x/developer-tools/python/endpoints">endpoints</a>, and more <a href="https://developer.wppbav.com/docs/2.x/developer-tools/python/basic-usage#using-query-objects">versatility</a> for performing endpoint requests.</li>
-<li>🚀<!-- --> <code>bavapi</code> queries should now be faster and more reliable, thanks to various improvements in the requests and response parsing logic.</li>
-<li>✨<!-- --> New <a href="https://developer.wppbav.com/docs/2.x/developer-tools/python/basic-usage#error-handling">error handling</a> behavior. If a page fails to download, <code>bavapi</code> will now warn the user about the missing pages instead of raising an exception. You can change this by using <code>on_errors="raise"</code> in endpoint calls.</li>
-<li>📓<!-- --> Improved <a href="https://developer.wppbav.com/docs/2.x/developer-tools/python">SDK documentation</a> and updated with the latest features and functionality.</li>
-<li>🐛<!-- --> Fixed various issues with validation, data parsing and pagination.</li>
-</ul>
-<p>Read the detailed changelog on <a href="https://github.com/wppbav/bavapi-sdk-python/releases" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>]]></content>
-        <author>
-            <name>Ignacio Maiz</name>
-            <uri>https://github.com/nachomaiz</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New filter on Brandscape Data - Metric Groups]]></title>
-        <id>https://developer.wppbav.com/blog/metric-groups-in-brandscape-data</id>
-        <link href="https://developer.wppbav.com/blog/metric-groups-in-brandscape-data"/>
-        <updated>2023-11-07T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We strive to make working with the core, raw dataset in]]></summary>
-        <content type="html"><![CDATA[<p>We strive to make working with the core, raw dataset in
-the Brandscape Data endpoint as easy as possible. To reduce the
-complexity in querying the dataset, we have added a new Metric Groups filter.</p>
-<p>The filter works the same as the existing metrics filter, but customizes the response to include all the metrics in a
-given group instead of you having to specify each metric individually.</p>
-<p>For example, if you want to retrieve all the metrics in the "Imagery" group, you can use the following request:</p>
-<div class="language-http codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-http codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data?metric_group_keys=imagery</span><br></span></code></pre></div></div>
-<p>You can also specify multiple groups by separating them with a comma:</p>
-<div class="language-http codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-http codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data?metric_group_keys=imagery,pillars</span><br></span></code></pre></div></div>
-<p>For a full list of the available groups you can refer to the UI in The Fount or query
-the Metric Groups endpoint.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New Cities Endpoint]]></title>
-        <id>https://developer.wppbav.com/blog/new-cities-endpoint</id>
-        <link href="https://developer.wppbav.com/blog/new-cities-endpoint"/>
-        <updated>2023-08-15T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[For some of the data that we track, we need to map it to a city. For this reason we maintain a database of cities in the]]></summary>
-        <content type="html"><![CDATA[<p>For some of the data that we track, we need to map it to a city. For this reason we maintain a database of cities in the
-world with a population over 500 people, based on the <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> database.</p>
-<p>We have now made this database available through the API. You can find the documentation for the new endpoint in the
-<a href="https://developer.wppbav.com/docs/2.x/core-resources/cities">API reference</a>.</p>
-<p>The cities endpoint comes with a few filters that you can use to narrow down the results. For example, you can filter
-by country or region, or for example retrieve capitals only.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New Python SDK]]></title>
-        <id>https://developer.wppbav.com/blog/new-python-sdk</id>
-        <link href="https://developer.wppbav.com/blog/new-python-sdk"/>
-        <updated>2023-08-03T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We are happy to announce the release of our new Python SDK. We use Python scripts quite heavily at BAV and the SDK is a]]></summary>
-        <content type="html"><![CDATA[<p>We are happy to announce the release of our new Python SDK. We use Python scripts quite heavily at BAV and the SDK is a
-result of our own needs. We hope that it will be useful for others as well.</p>
-<p>By using the Python SDK you can easily integrate your Python scripts with BAV without having to spend time creating the
-necessary API connection overhead.</p>
-<p>The SDK is available on GitHub and has been created by Ignacio Maiz at BAV. If you'd like to contribute, we hare more
-than happy for contributions to the SDK over at
-GitHub.</p>
-<p>The <a href="https://developer.wppbav.com/docs/2.x/developer-tools/python">developer tools section</a> has more information on how to get started with the SDK.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-        <author>
-            <name>Ignacio Maiz</name>
-            <uri>https://github.com/nachomaiz</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New TurboPitch endpoints]]></title>
-        <id>https://developer.wppbav.com/blog/new-turbo-pitch-endpoints</id>
-        <link href="https://developer.wppbav.com/blog/new-turbo-pitch-endpoints"/>
-        <updated>2023-05-19T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[While the API has always contained the ability to fetch all the Brandscape Data values, a lot of the time you only need]]></summary>
-        <content type="html"><![CDATA[<p>While the API has always contained the ability to fetch all the Brandscape Data values, a lot of the time you only need
-a subset of data in a specific way. This is the philosophy behind the suite of TurboPitch endpoints which are already
-available in The Fount for you to use.</p>
-<p>Today we are opening up the use of these to the API as well, so that you can get the data programatically
-in the same way as you can graphically in The Fount.</p>
-<p>The new endpoints are available for most of the TurboPitch tools. If one that you need isn't yet available, please reach
-out to us, and we are happy to add it for you.</p>
-<p>If you are having problems with using the API, or if you have any questions or feedback,
-please <a href="mailto:support@bernskiold.com" target="_blank" rel="noopener noreferrer">do reach out to us</a>. We are happy to help.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[New company and sector details on Brandscape Data]]></title>
-        <id>https://developer.wppbav.com/blog/upgraded-brandscape-data</id>
-        <link href="https://developer.wppbav.com/blog/upgraded-brandscape-data"/>
-        <updated>2023-04-20T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[The Brandscape Data endpoint has been extended with details and filtering based on two new relationships: Sector and Company.]]></summary>
-        <content type="html"><![CDATA[<p>The <a href="https://developer.wppbav.com/docs/2.x/brand-data/brandscape-data">Brandscape Data</a> endpoint has been extended with details and filtering based on two new relationships: Sector and Company.</p>
-<p>The sector is a higher-level grouping of categories to create larger groups of brands. Whereas categories can vary greatly between markets, sectors stay consitent. This makes them perfect for cross-market and cross-year analysis.</p>
-<p>The company is the legal entity that owns a given brand. One company can own many brands. Through the company you can tie together financial performance such as annual results or stock price details with the brandscape data.</p>
-<p>Both are available now as includes in the brandscape data endpoint. This means that for each brandscape data record you can get the company and sector details along with all other data.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># Include the company</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data/?include=company</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># Include the sector</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data/?include=company</span><br></span></code></pre></div></div>
-<p>Both of them are also available to filter by so that you can get the brandscape data for all brands in one or more sectors and/or companies:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># Only include two specific companies.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data/?filter[companies]=1,2</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># Only include the sector with ID 1.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">GET /api/v2/brandscape-data/?filter[sectors]=1</span><br></span></code></pre></div></div>
-<p>You can read more in the <a href="https://developer.wppbav.com/docs/2.x/brand-data/brandscape-data">Brandscape Data endpoint docs</a>.</p>
-<p>If you are having problems with using the API, or if you have any questions or feedback,
-please <a href="mailto:support@bernskiold.com" target="_blank" rel="noopener noreferrer">do reach out to us</a>. We are happy to help.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Introducing the BAV API v2.0]]></title>
-        <id>https://developer.wppbav.com/blog/introducing-version-2-0</id>
-        <link href="https://developer.wppbav.com/blog/introducing-version-2-0"/>
-        <updated>2023-02-12T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We are excited to release the second version of the API which includes a number of new features and improvements. Thank]]></summary>
-        <content type="html"><![CDATA[<p>We are excited to release the second version of the API which includes a number of new features and improvements. Thank
-you to everyone who have provided feedback and suggestions for improvements.</p>
-<p>With the new version we aim to make a series of breaking changes that are only possible with a new version of the API.
-They will allow us to better add continuous improvements and new features regularly without having to release new
-breaking-change versions.</p>
-<p>We suggest that you review all calls and responses for any changes to the responses.</p>
-<p>At a high-level, these are the changes that will affect you:</p>
-<ul>
-<li>There are no removed resources but several new ones.</li>
-<li>Some fields have been given new names, a select few have been removed.</li>
-<li>Filtering now has a new, consistent format (see <a href="https://developer.wppbav.com/docs/2.x/customizing/filters">filtering</a>).</li>
-<li>Sorting now has a new, simplified format (see <a href="https://developer.wppbav.com/docs/2.x/customizing/filters">sorting</a>).</li>
-<li>Expansions are now includes (see <a href="https://developer.wppbav.com/docs/2.x/customizing/includes">includes</a>).</li>
-<li>Ability to scope API keys to specific operations.</li>
-</ul>
-<p>If you are having problems with using the API, or if you have any questions or feedback,
-please <a href="mailto:support@bernskiold.com" target="_blank" rel="noopener noreferrer">do reach out to us</a>. We are happy to help.</p>]]></content>
-        <author>
-            <name>Erik Bernskiold</name>
-            <uri>https://github.com/erikbernskiold</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Welcome to the updated developer website!]]></title>
-        <id>https://developer.wppbav.com/blog/welcome</id>
-        <link href="https://developer.wppbav.com/blog/welcome"/>
-        <updated>2022-04-29T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Welcome, to the updated BAV@WPP developer website which currently houses the BAV API documentation but will also be the home to any future development related documentation for BAV.]]></summary>
-        <content type="html"><![CDATA[<p>Welcome, to the updated BAV@WPP developer website which currently houses the BAV API documentation but will also be the home to any future development related documentation for BAV.</p>
-<p>We are excited that so many of you are using the API to build analytical integrations into your specific workflows and tools.</p>
-<p>In this stream we'll be posting news relating to the API and other development features. If you've got an active API key on the platform we'll also be sending them to you via e-mail.</p>]]></content>
         <author>
             <name>Erik Bernskiold</name>
             <uri>https://github.com/erikbernskiold</uri>
