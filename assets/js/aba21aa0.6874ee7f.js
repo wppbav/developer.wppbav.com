@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkthe_fount)?globalThis.webpackChunkthe_fount:globalThis.webpackChunkthe_fount=[]).push([[5742],{7093(u){u.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"default"}')}}]);
