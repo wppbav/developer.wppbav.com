@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> node $(node -v), npm $(npm -v)"
+
+# package-lock.json is out of sync with package.json, so `npm ci` fails.
+# Use `npm install` like the deploy workflow, without rewriting the lockfile.
+# Skip it when the restored node_modules came from the same manifests.
+fingerprint="$(cat package.json package-lock.json | sha256sum | cut -d' ' -f1)"
+marker=node_modules/.amp-setup-fingerprint
+echo "==> Installing npm dependencies"
+SECONDS=0
+if [ -d node_modules ] && [ "$(cat "$marker" 2>/dev/null)" = "$fingerprint" ]; then
+  echo "    node_modules is current, skipping"
+else
+  npm install --no-save --no-audit --no-fund --prefer-offline
+  echo "$fingerprint" > "$marker"
+fi
+echo "    done in ${SECONDS}s"
