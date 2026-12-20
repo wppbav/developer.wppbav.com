@@ -1,5 +1,5 @@
 ---
-sidebar_label: Social Data Server
+sidebar_label: Social Data
 ---
 
 # Social Data MCP Server
@@ -89,8 +89,8 @@ The server organizes data in three levels:
 ## Access and authorization
 
 :::info Using WPP Open?
-You can use this server in the [WPP Open](./wpp-open.md) agent builder without any of the steps in this section. WPP
-Open handles the connection for you.
+You can use this server in the [WPP Open](./connecting-clients.md#wpp-open) agent builder without any of the steps in
+this section. WPP Open handles the connection for you.
 :::
 
 Access to this server outside WPP Open needs approval. The server uses usage-based consumption pricing, so each request
